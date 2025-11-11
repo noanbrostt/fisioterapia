@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Fisioterapia</title>
+    
+    <style>
+        /* 1. Reset e Configuração Global */
+        :root {
+            --cor-primaria: #00796b; /* Azul-Verde (Fisio) */
+            --cor-secundaria: #004d40;
+            --cor-fundo: #f4f7f6;
+            --cor-cartao: #ffffff;
+            --cor-texto: #333;
+            --cor-texto-leve: #757575;
+            --cor-borda: #e0e0e0;
+            --cor-feito: #dcedc8; /* Verde claro */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        /* 2. Layout Principal */
+        .container {
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: var(--cor-secundaria);
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--cor-texto-leve);
+        }
+
+        /* 3. Seção do Timer */
+        .secao-timer {
+            background: var(--cor-cartao);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            margin-bottom: 15px;
+        }
+
+        .timer-botoes button {
+            background-color: var(--cor-primaria);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .timer-botoes button:hover {
+            background-color: var(--cor-secundaria);
+        }
+
+        /* 4. NOVO: Seção do Seletor de Dia */
+        .secao-seletor {
+            background: var(--cor-cartao);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .secao-seletor label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--cor-texto-leve);
+        }
+
+        .secao-seletor select {
+            width: 100%;
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--cor-primaria);
+            background-color: #fff;
+            -webkit-appearance: none;
+            appearance: none;
+            /* Ícone de seta customizado */
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5z%22%20fill%3D%22%2300796b%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* 5. Seção do Plano de Exercícios */
+        .secao-plano h2 {
+            font-size: 1.8rem;
+            color: var(--cor-secundaria);
+            border-bottom: 2px solid var(--cor-borda);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .lista-exercicios {
+            list-style: none;
+        }
+
+        .item-exercicio {
+            background: var(--cor-cartao);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+
+        /* Estado "Feito" */
+        .item-exercicio.feito {
+            background-color: var(--cor-feito);
+            opacity: 0.8;
+        }
+        
+        .item-exercicio.feito .info-exercicio h3 {
+            text-decoration: line-through;
+        }
+
+        .exercicio-conteudo {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-exercicio h3 {
+            font-size: 1.3rem;
+            color: var(--cor-texto);
+        }
+
+        .info-exercicio p {
+            font-size: 1rem;
+            color: var(--cor-texto-leve);
+        }
+
+        .inputs-exercicio {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .input-carga {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .input-carga input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .input-carga input::placeholder {
+            color: var(--cor-texto-leve);
+        }
+
+        .input-feito {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 10px;
+            user-select: none; /* Evita selecionar o texto */
+        }
+        
+        .input-feito input[type="checkbox"] {
+            width: 1.3rem;
+            height: 1.3rem;
+            cursor: pointer;
+        }
+
+        /* 6. Mensagens e Rodapé */
+        .dia-descanso {
+            background: var(--cor-cartao);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--cor-texto-leve);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        #status-salvo {
+            text-align: center;
+            color: var(--cor-primaria);
+            font-weight: 600;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        #status-salvo.visivel {
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-bottom: 20px;
+            color: var(--cor-texto-leve);
+            font-size: 0.9rem;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Plano de Fisioterapia</h1>
+            <p id="data-hoje"></p>
+        </header>
+
+        <section class="secao-timer">
+            <div id="timer-display" class="timer-display">00:00</div>
+            <div class="timer-botoes">
+                <button data-time="45">45s</button>
+                <button data-time="60">60s</button>
+                <button data-time="90">90s</button>
+                <button data-time="120">2min</button>
+            </div>
+        </section>
+
+        <section class="secao-seletor">
+            <label for="seletor-dia">Ver o plano de:</label>
+            <select id="seletor-dia">
+                <option value="0">Domingo</option>
+                <option value="1">Segunda-feira</option>
+                <option value="2">Terça-feira</option>
+                <option value="3">Quarta-feira</option>
+                <option value="4">Quinta-feira</option>
+                <option value="5">Sexta-feira</option>
+                <option value="6">Sábado</option>
+            </select>
+        </section>
+
+        <main class="secao-plano">
+            <h2 id="titulo-plano"></h2>
+            <ul id="lista-exercicios" class="lista-exercicios">
+                </ul>
+            <div id="status-salvo">Salvo automaticamente!</div>
+        </main>
+
+        <footer>
+            <p>Use este app para acompanhar seu progresso.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. DEFINIÇÃO DO PLANO SEMANAL ---
+            
+            // Cada exercício tem um ID único (ex: 'seg1', 'ter1')
+            const PLANO_SEMANAL = {
+                0: { // Domingo
+                    nome: "Jogo 🏐",
+                    exercicios: [
+                        { id: 'dom1', nome: 'Vôlei (Jogo)', detalhes: 'Aprox. 3 horas de jogo.' },
+                        { id: 'dom2', nome: 'Crioterapia (Gelo)', detalhes: '15 minutos na região da dor após o jogo.' }
+                    ]
+                },
+                1: { // Segunda-feira
+                    nome: "Recuperação Ativa",
+                    exercicios: [
+                        { id: 'seg1', nome: 'Isometria de Sóleo', detalhes: '5 séries de 45s (sentado com peso).' },
+                        { id: 'seg2', nome: 'Massagem na Panturrilha', detalhes: 'Com rolo ou manual (5-10 min).' },
+                        { id: 'seg3', nome: 'Ativação de Glúteo (Ponte)', detalhes: '3 séries de 15 repetições (peso do corpo).' },
+                        { id: 'seg4', nome: 'Exercícios para o Pé ("Short Foot")', detalhes: '3 séries de 10-15 contrações.' }
+                    ]
+                },
+                2: { // Terça-feira
+                    nome: "Baixo Impacto + Superiores",
+                    exercicios: [
+                        { id: 'ter1', nome: 'Bicicleta (Cross-Training)', detalhes: '30-40 min (intensidade baixa/moderada).' },
+                        { id: 'ter2', nome: 'Abdução de Quadril', detalhes: '3 séries de 15 repetições (máquina ou faixa).' },
+                        { id: 'ter3', nome: 'Prancha (Core)', detalhes: '3 séries de 1 minuto.' },
+                        { id: 'ter4', nome: 'Treino de Superiores', detalhes: 'Ex: Peito, Costas, Braços.' }
+                    ]
+                },
+                3: { // Quarta-feira
+                    nome: "Força Pesada",
+                    exercicios: [
+                        { id: 'qua1', nome: 'Aquecimento', detalhes: 'Mobilidade + Rolo na panturrilha.' },
+                        { id: 'qua2', nome: 'Elevação de Sóleo (Sentado)', detalhes: '4 séries de 8-12 repetições (PESADO).' },
+                        { id: 'qua3', nome: 'Elevação de Panturrilha (Em pé)', detalhes: '3 séries de 10-15 repetições.' },
+                        { id: 'qua4', nome: 'Abdução de Quadril (Máquina)', detalhes: '3 séries de 12-15 repetições (PESADO).' }
+                    ]
+                },
+                4: { // Quinta-feira
+                    nome: "Baixo Impacto + Superiores",
+                    exercicios: [
+                        { id: 'qui1', nome: 'Bicicleta (Cross-Training)', detalhes: '30-40 min (intensidade baixa/moderada).' },
+                        { id: 'qui2', nome: 'Exercícios para o Pé ("Short Foot")', detalhes: '3 séries de 15 contrações.' },
+                        { id: 'qui3', nome: 'Ativação de Glúteo (c/ Faixa)', detalhes: 'Exercícios em pé com faixa (ex: "monster walk").' },
+                        { id: 'qui4', nome: 'Treino de Superiores', detalhes: 'Ex: Peito, Costas, Braços.' }
+                    ]
+                },
+                5: { // Sexta-feira
+                    nome: "Preparação Pré-Jogo",
+                    exercicios: [
+                        { id: 'sex1', nome: 'Aquecimento', detalhes: 'Mobilidade + Rolo na panturrilha.' },
+                        { id: 'sex2', nome: 'Pliometria (Saltitos "Pogo")', detalhes: '3 séries de 30 segundos.' },
+                        { id: 'sex3', nome: 'Isometria de Sóleo', detalhes: '3 séries de 30s (carga leve, ativação).' },
+                        { id: 'sex4', nome: 'Ativação de Glúteo (Leve)', detalhes: '2 séries de 15 repetições (ex: Ponte).' }
+                    ]
+                },
+                6: { // Sábado
+                    nome: "Descanso Ativo",
+                    exercicios: [
+                        { id: 'sab1', nome: 'Massagem na Panturrilha', detalhes: 'Com rolo ou manual (10 min).' },
+                        { id: 'sab2', nome: 'Mobilidade Leve', detalhes: 'Tornozelo e quadril (sem forçar).' },
+                        { id: 'sab3', nome: 'Descanso Total', detalhes: 'Prepare-se para amanhã.' }
+                    ]
+                }
+            };
+
+            // --- 2. ELEMENTOS DO DOM ---
+            const dataHojeEl = document.getElementById('data-hoje');
+            const tituloPlanoEl = document.getElementById('titulo-plano');
+            const listaExerciciosEl = document.getElementById('lista-exercicios');
+            const statusSalvoEl = document.getElementById('status-salvo');
+            const timerDisplayEl = document.getElementById('timer-display');
+            const timerBotoesEl = document.querySelector('.timer-botoes');
+            const seletorDiaEl = document.getElementById('seletor-dia'); // NOVO
+
+            // --- 3. VARIÁVEIS GLOBAIS ---
+            let diaDaSemanaHoje;
+            let dataDeHojeString;
+            let dadosSalvos = {};
+            let timerInterval = null;
+            let somTimer = null; // Para áudio
+
+            // --- 4. FUNÇÕES PRINCIPAIS ---
+
+            /**
+             * Inicializa o aplicativo
+             */
+            function init() {
+                const hoje = new Date();
+                diaDaSemanaHoje = hoje.getDay();
+                dataDeHojeString = hoje.toLocaleDateString('sv'); // Formato YYYY-MM-DD
+
+                // Formata a data para exibição (ex: "Terça-feira, 11 de Novembro")
+                const formatadorData = new Intl.DateTimeFormat('pt-BR', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long'
+                });
+                dataHojeEl.textContent = formatadorData.format(hoje).replace(/^\w/, c => c.toUpperCase());
+
+                // Define o seletor para o dia de hoje
+                seletorDiaEl.value = diaDaSemanaHoje;
+
+                // Carrega o plano do dia de hoje
+                carregarPlanoDoDia(diaDaSemanaHoje);
+                carregarDadosSalvos();
+                configurarListeners();
+                configurarTimerAudio();
+            }
+
+            /**
+             * Carrega o plano de exercícios para um dia específico
+             * @param {number} dia - O dia da semana (0-6) a ser carregado
+             */
+            function carregarPlanoDoDia(dia) {
+                const planoDoDia = PLANO_SEMANAL[dia];
+                
+                // Atualiza o título
+                if (dia === diaDaSemanaHoje) {
+                    tituloPlanoEl.textContent = `Plano de Hoje (${planoDoDia.nome})`;
+                } else {
+                    const nomeDiaSelecionado = seletorDiaEl.options[seletorDiaEl.selectedIndex].text;
+                    tituloPlanoEl.textContent = `Plano de ${nomeDiaSelecionado} (${planoDoDia.nome})`;
+                }
+
+                if (planoDoDia.exercicios.length === 0) {
+                    listaExerciciosEl.innerHTML = `<div class="dia-descanso">Plano de descanso!</div>`;
+                    return;
+                }
+
+                listaExerciciosEl.innerHTML = ''; // Limpa a lista
+                planoDoDia.exercicios.forEach(exercicio => {
+                    const item = document.createElement('li');
+                    item.className = 'item-exercicio';
+                    item.dataset.id = exercicio.id;
+                    
+                    item.innerHTML = `
+                        <div class="exercicio-conteudo">
+                            <div class="info-exercicio">
+                                <h3>${exercicio.nome}</h3>
+                                <p>${exercicio.detalhes}</p>
+                            </div>
+                            <div class="inputs-exercicio">
+                                <div class="input-carga">
+                                    <input type="text" class="input-carga-valor" placeholder="Registrar carga/obs...">
+                                </div>
+                                <label class="input-feito">
+                                    <input type="checkbox" class="checkbox-feito">
+                                    <span>Feito</span>
+                                </label>
+                            </div>
+                        </div>
+                    `;
+                    listaExerciciosEl.appendChild(item);
+                });
+            }
+
+            /**
+             * Carrega os dados salvos do localStorage
+             * IMPORTANTE: Os dados são sempre salvos com a data de HOJE (dataDeHojeString)
+             */
+            function carregarDadosSalvos() {
+                const dadosJson = localStorage.getItem(`fisioterapia-${dataDeHojeString}`);
+                if (!dadosJson) {
+                    dadosSalvos = {}; // Inicia vazio se não houver dados
+                    return;
+                }
+
+                dadosSalvos = JSON.parse(dadosJson);
+
+                document.querySelectorAll('.item-exercicio').forEach(item => {
+                    const id = item.dataset.id;
+                    if (dadosSalvos[id]) {
+                        const dados = dadosSalvos[id];
+                        
+                        // Atualiza checkbox
+                        const checkbox = item.querySelector('.checkbox-feito');
+                        checkbox.checked = dados.feito;
+                        if (dados.feito) {
+                            item.classList.add('feito');
+                        }
+
+                        // Atualiza carga
+                        const inputCarga = item.querySelector('.input-carga-valor');
+                        inputCarga.value = dados.carga;
+                    }
+                });
+            }
+
+            /**
+             * Salva o estado atual no localStorage
+             * IMPORTANTE: Salva sempre na data de HOJE
+             */
+            function salvarDados() {
+                // Atualiza o objeto global 'dadosSalvos' com os valores dos inputs visíveis
+                document.querySelectorAll('.item-exercicio').forEach(item => {
+                    const id = item.dataset.id;
+                    const checkbox = item.querySelector('.checkbox-feito');
+                    const inputCarga = item.querySelector('.input-carga-valor');
+
+                    dadosSalvos[id] = {
+                        feito: checkbox.checked,
+                        carga: inputCarga.value
+                    };
+                });
+                
+                // Salva o objeto inteiro no localStorage com a chave da data de hoje
+                localStorage.setItem(`fisioterapia-${dataDeHojeString}`, JSON.stringify(dadosSalvos));
+                
+                // Feedback visual de "salvo"
+                statusSalvoEl.classList.add('visivel');
+                setTimeout(() => {
+                    statusSalvoEl.classList.remove('visivel');
+                }, 1500);
+            }
+
+            /**
+             * Configura os listeners de eventos
+             */
+            function configurarListeners() {
+                // Event delegation para a lista de exercícios
+                listaExerciciosEl.addEventListener('change', (e) => {
+                    const target = e.target;
+                    
+                    if (target.classList.contains('checkbox-feito')) {
+                        // Atualiza o estilo visual ao marcar/desmarcar
+                        const item = target.closest('.item-exercicio');
+                        item.classList.toggle('feito', target.checked);
+                    }
+
+                    salvarDados();
+                });
+                
+                // Salva o valor da carga ao sair do campo
+                listaExerciciosEl.addEventListener('blur', (e) => {
+                    if (e.target.classList.contains('input-carga-valor')) {
+                        salvarDados();
+                    }
+                }, true); // Usa "capture" para garantir que o blur seja pego
+
+                // Listeners dos botões do timer
+                timerBotoesEl.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const segundos = parseInt(e.target.dataset.time, 10);
+                        iniciarTimer(segundos);
+                    }
+                });
+                
+                // NOVO: Listener para o seletor de dia
+                seletorDiaEl.addEventListener('change', () => {
+                    const diaSelecionado = parseInt(seletorDiaEl.value, 10);
+                    carregarPlanoDoDia(diaSelecionado);
+                    // Re-carrega os dados salvos para o dia de hoje, 
+                    // para preencher os campos do novo plano (caso já existam)
+                    carregarDadosSalvos(); 
+                });
+            }
+
+            // --- 5. LÓGICA DO TIMER ---
+
+            /**
+             * Prepara o objeto de áudio para o timer
+             */
+            function configurarTimerAudio() {
+                // Tenta criar um som. Se o navegador bloquear, tudo bem.
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    somTimer = () => {
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        oscillator.type = 'sine';
+                        oscillator.frequency.setValueAtTime(880, audioContext.currentTime); // Tom (A5)
+                        gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.5); // Toca por 0.5s
+                    };
+                } catch (e) {
+                    console.warn("AudioContext não suportado ou bloqueado. O timer será silencioso.");
+                    somTimer = () => {}; // Função vazia
+                }
+            }
+
+            /**
+             * Formata segundos para MM:SS
+             */
+            function formatarTempo(segundos) {
+                const min = Math.floor(segundos / 60);
+                const seg = segundos % 60;
+                return `${min.toString().padStart(2, '0')}:${seg.toString().padStart(2, '0')}`;
+            }
+
+            /**
+             * Inicia o timer de contagem regressiva
+             */
+            function iniciarTimer(duracao) {
+                // Para qualquer timer anterior
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                }
+
+                let tempoRestante = duracao;
+
+                timerInterval = setInterval(() => {
+                    if (tempoRestante <= 0) {
+                        clearInterval(timerInterval);
+                        timerDisplayEl.textContent = "00:00";
+                        if (somTimer) somTimer(); // Toca o som
+                    } else {
+                        tempoRestante--;
+                    }
+                    timerDisplayEl.textContent = formatarTempo(tempoRestante);
+                }, 1000);
+
+                // Define o display inicial
+                timerDisplayEl.textContent = formatarTempo(duracao);
+            }
+
+            // --- 6. INICIAR A APLICAÇÃO ---
+            init();
+
+        });
+    </script>
+
+</body>
+</html>
